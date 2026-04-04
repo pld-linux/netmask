@@ -1,8 +1,9 @@
+%undefine	_debugsource_packages
 Summary:	Utility for determining network masks
 Summary(pl.UTF-8):	Narzędzie do wyznaczania masek sieci
 Name:		netmask
 Version:	2.3.12
-Release:	1
+Release:	2
 License:	GPL v2
 Group:		Networking/Utilities
 Source0:	http://http.us.debian.org/debian/pool/main/n/netmask/%{name}_%{version}.tar.gz
