@@ -1,15 +1,20 @@
-%undefine	_debugsource_packages
+# Conditional build:
+%bcond_without	tests	# do not perform "make check"
+#
 Summary:	Utility for determining network masks
 Summary(pl.UTF-8):	Narzędzie do wyznaczania masek sieci
 Name:		netmask
-Version:	2.3.12
-Release:	2
+Version:	2.5.0
+Release:	1
 License:	GPL v2
 Group:		Networking/Utilities
-Source0:	http://http.us.debian.org/debian/pool/main/n/netmask/%{name}_%{version}.tar.gz
-# Source0-md5:	802cf8e2a310aaee367bda930b048520
+Source0:	https://deb.debian.org/debian/pool/main/n/netmask/%{name}_%{version}.orig.tar.gz
+# Source0-md5:	4826d383588f5726017e822f0344e6c5
 BuildRequires:	autoconf
+BuildRequires:	autoconf-archive
 BuildRequires:	automake
+BuildRequires:	check-devel
+BuildRequires:	pkgconfig
 BuildRequires:	texinfo
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -38,10 +43,16 @@ obsługującego firewall.
 %{__make}
 makeinfo netmask.texi
 
+%if %{with tests}
+%{__make} check
+%endif
+
 %install
 rm -rf $RPM_BUILD_ROOT
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
 %clean
 rm -rf $RPM_BUILD_ROOT
